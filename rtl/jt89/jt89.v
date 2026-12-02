@@ -54,6 +54,9 @@ module jt89(
 );
 
 wire signed [ 8:0] ch0, ch1, ch2, noise;
+// MEGA65: declared before its first use (jt89_mixer below): xsim makes a name
+// that is used before its declaration an implicit net of its own
+(* direct_enable = 1 *) reg cen_16;
 
 assign ready = 1'b1;
 
@@ -78,7 +81,6 @@ reg [2:0] ctrl3;
 reg [2:0] regn;
 
 reg [3:0] clk_div;
-(* direct_enable = 1 *) reg cen_16;
 
 always @(negedge clk )
     if( rst ) begin

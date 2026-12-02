@@ -1,7 +1,7 @@
 library IEEE;
 use IEEE.std_logic_1164.all;
 
-package jt89 is
+package jt89_pkg is   -- MEGA65: renamed, in Vivado the package name hid the Verilog module jt89 (black box)
 
 component jt89
 port

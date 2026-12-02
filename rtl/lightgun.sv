@@ -20,8 +20,8 @@ module lightgun
 	input  [7:0] SENSOR_DELAY,
 	
 	output       TARGET,
-	output       SENSOR,
-	output       TRIGGER
+	output reg   SENSOR,   // MEGA65: reg (Vivado Synth 8-2577: procedural assignment to a wire)
+	output reg   TRIGGER   // MEGA65: reg (Vivado Synth 8-2577: procedural assignment to a wire)
 );
 
 assign TARGET  = ~offscreen & draw;

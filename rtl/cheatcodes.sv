@@ -15,8 +15,8 @@ module CODES(
 	input  [ADDR_WIDTH - 1:0] addr_in,
 	input  [DATA_WIDTH - 1:0] data_in,
 	input  [128:0] code,
-	output genie_ovr,
-	output [DATA_WIDTH - 1:0] genie_data
+	output reg genie_ovr,                        // MEGA65: reg (Vivado Synth 8-2577: procedural assignment to a wire)
+	output reg [DATA_WIDTH - 1:0] genie_data      // MEGA65: reg (Vivado Synth 8-2577: procedural assignment to a wire)
 );
 
 parameter ADDR_WIDTH   = 16; // Not more than 32
