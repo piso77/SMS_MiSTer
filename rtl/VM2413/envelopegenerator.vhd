@@ -302,6 +302,8 @@ if ss_hold='0' then
                         when Finish =>
                             egtmp(egtmp'high downto egtmp'high -1) := "00";
                             egtmp(egtmp'high-2 downto 0) := (others=>'1');
+                        -- MEGA65: VHDL needs the other values of std_logic_vector (xsim refuses the case)
+                        when others => null;
                     end case;
 
 
@@ -347,6 +349,8 @@ if ss_hold='0' then
                                 egphase := egphase + dphase(egphase'range);
                             when Finish =>
                                 null;
+                            -- MEGA65: VHDL needs the other values of std_logic_vector (xsim refuses the case)
+                            when others => null;
                         end case;
 
                     end if;
@@ -367,6 +371,8 @@ if ss_hold='0' then
                             end if;
                         when Finish =>
                             egphase := (others => '1');
+                        -- MEGA65: VHDL needs the other values of std_logic_vector (xsim refuses the case)
+                        when others => null;
                     end case;
 
                     if lastkey(conv_integer(slot)) = '0' and key = '1' then

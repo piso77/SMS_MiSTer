@@ -566,6 +566,8 @@ if ss_hold='0' then
                                     user_voice_tmp.rr := data(3 downto 0);
                                     user_voice_wr <= '1';
                                 end if;
+                            -- MEGA65: VHDL needs the other values of std_logic_vector (xsim refuses the case)
+                            when others => null;
                         end case;
 
                         user_voice_wdata <= user_voice_tmp;
@@ -728,6 +730,8 @@ if ss_hold='0' then
                     end if;
                 end if;
 
+                -- MEGA65: VHDL needs the other values of std_logic_vector (xsim refuses the case)
+                when others => null;
             end case;
 
         end if;
