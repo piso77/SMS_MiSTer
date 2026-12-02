@@ -29,7 +29,7 @@ signal in2 : signed(16 downto 0);
 signal sum : signed(16 downto 0);
 signal overflow : std_logic;
 signal clipped : signed(16 downto 0);
-signal toggle : std_logic;
+signal toggle : std_logic := '0'; -- MEGA65: initial value (not 'U' in xsim: 'not U' stays U and audio_l never updates)
 signal phase : std_logic;
 
 begin

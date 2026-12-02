@@ -12,10 +12,10 @@ entity io is
 		D_in:		in	 STD_LOGIC_VECTOR (7 downto 0);
 		D_out:	out STD_LOGIC_VECTOR (7 downto 0);
 		HL_out:	out STD_LOGIC;
-		vdp1_bank:out STD_LOGIC;
-		vdp2_bank:out STD_LOGIC;
-		vdp_cpu_bank:out STD_LOGIC;
-		rom_bank:out STD_LOGIC_VECTOR (3 downto 0);
+		vdp1_bank:out STD_LOGIC := '0'; -- MEGA65: initial value (only System E writes it; xsim saw U)
+		vdp2_bank:out STD_LOGIC := '0';
+		vdp_cpu_bank:out STD_LOGIC := '0';
+		rom_bank:out STD_LOGIC_VECTOR (3 downto 0) := (others => '0');
 		J1_tr_out: out  STD_LOGIC;
 		J1_th_out: out  STD_LOGIC;
 		J2_tr_out: out  STD_LOGIC;
