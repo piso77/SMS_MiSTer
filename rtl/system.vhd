@@ -1358,7 +1358,10 @@ port map(
 		);
 	irom_D_out <=	ext_gg_bios_D_out when (bootloader_n='0' and gg_bios_en='1' and cart_memory_selected='0' and A(15 downto 14)="00")
 	               else active_bios_D_out when (bootloader_n='0' and gg_bios_en='0' and cart_memory_selected='0' and A(15 downto 14)="00")
-	               else ext_bios_D_out when (bootloader_n='0' and gg_bios_en='0' and cart_memory_selected='0' and A(15 downto 14)/="11")
+	               -- MEGA65: only with an external BIOS selected and loaded, as for 0000-3FFF
+	               -- above (active_bios_D_out); otherwise the 256 KB BIOS RAM stays in the design
+	               -- whenever bios_en and ext_bios_sel are tied to 0 (bootloader_n starts at 0)
+	               else ext_bios_D_out when (ext_bios_sel='1' and ext_bios_loaded='1' and bootloader_n='0' and gg_bios_en='0' and cart_memory_selected='0' and A(15 downto 14)/="11")
 	               -- Disabled/absent cartridge during media probes: open bus.
 	               else x"FF" when (bootloader_n='1' and cart_memory_selected='0')
 	               else segadect2_D_out when (encrypt(1 downto 0)="10" and A(15)='0')
