@@ -594,6 +594,7 @@ sdram ram
 
 	.init(~locked),
 	.clk(clk_sys),
+	.clk_dq(1'b0),           // MEGA65 fork: the read data pad register is not used here (DQ_CLK = 0)
 	.clkref(systeme ? ce_pix : turbo ? ce_pix : ce_cpu),
 
 	.waddr(romwr_a),
